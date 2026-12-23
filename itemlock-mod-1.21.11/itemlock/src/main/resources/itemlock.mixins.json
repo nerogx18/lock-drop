@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "de.itemlock.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ContainerScreenAccessor",
+		"ContainerScreenMixin",
+		"CreativeScreenMixin",
+		"LocalPlayerMixin",
+		"MultiPlayerGameModeMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}
