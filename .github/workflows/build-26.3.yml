@@ -17,3 +17,5 @@ jobs:
         with:
           name: itemlock-jar-26.3
           path: '**/build/libs/*.jar'
+          include-hidden-files: true
+          if-no-files-found: error
