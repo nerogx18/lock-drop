@@ -1,0 +1,13 @@
+{
+	"key.category.itemlock.main": "Item Lock",
+	"key.itemlock.menu": "Item Lock menu / lock item",
+	"itemlock.title": "Item Lock",
+	"itemlock.search": "Search...",
+	"itemlock.filter.all": "Show: All",
+	"itemlock.filter.locked": "Show: Locked",
+	"itemlock.help": "Click or L = lock/unlock",
+	"itemlock.empty": "No items found",
+	"itemlock.blocked": "%s is locked",
+	"itemlock.locked": "%s locked",
+	"itemlock.unlocked": "%s unlocked"
+}

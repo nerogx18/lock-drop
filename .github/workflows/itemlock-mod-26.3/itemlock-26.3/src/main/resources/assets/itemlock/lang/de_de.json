@@ -1,0 +1,13 @@
+{
+	"key.category.itemlock.main": "Item Lock",
+	"key.itemlock.menu": "Item-Lock-Menü / Item sperren",
+	"itemlock.title": "Item Lock",
+	"itemlock.search": "Suchen...",
+	"itemlock.filter.all": "Zeige: Alle",
+	"itemlock.filter.locked": "Zeige: Gesperrte",
+	"itemlock.help": "Klick oder L = sperren/entsperren",
+	"itemlock.empty": "Keine Items gefunden",
+	"itemlock.blocked": "%s ist gesperrt",
+	"itemlock.locked": "%s gesperrt",
+	"itemlock.unlocked": "%s entsperrt"
+}
