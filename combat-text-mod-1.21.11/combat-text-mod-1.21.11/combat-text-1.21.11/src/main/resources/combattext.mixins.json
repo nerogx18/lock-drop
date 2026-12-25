@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "de.combattext.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["ClientPacketListenerMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "combattext",
+	"version": "${version}",
+	"name": "Combat Text",
+	"description": "Zeigt oben im Bild STUN SLAM und TRIPLE TAP mit deinem Namen an.",
+	"authors": ["NeroGX"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.combattext.CombatTextClient"],
+		"modmenu": ["de.combattext.ModMenuIntegration"]
+	},
+	"mixins": ["combattext.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": { "modmenu": "*" }
+}

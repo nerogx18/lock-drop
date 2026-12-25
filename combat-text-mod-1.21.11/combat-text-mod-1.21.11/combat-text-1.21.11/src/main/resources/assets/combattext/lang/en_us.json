@@ -1,0 +1,16 @@
+{
+	"combattext.title": "Combat Text",
+	"combattext.on": "%s: ON",
+	"combattext.off": "%s: OFF",
+	"combattext.stun": "Stun Slam",
+	"combattext.triple": "Triple Tap",
+	"combattext.window": "Triple Tap: 3 pops in %s s",
+	"combattext.name": "Show name",
+	"combattext.size": "Size: %s",
+	"combattext.size.1": "Small",
+	"combattext.size.2": "Medium",
+	"combattext.size.3": "Large",
+	"combattext.duration": "Duration: %s s",
+	"combattext.test": "Test: %s",
+	"combattext.done": "Done"
+}
