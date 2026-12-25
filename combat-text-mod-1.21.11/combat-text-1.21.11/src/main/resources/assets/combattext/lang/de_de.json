@@ -1,0 +1,15 @@
+{
+	"combattext.title": "Combat Text",
+	"combattext.on": "%s: AN",
+	"combattext.off": "%s: AUS",
+	"combattext.stun": "Stun Slam",
+	"combattext.triple": "Triple Pop",
+	"combattext.name": "Name anzeigen",
+	"combattext.size": "Größe: %s",
+	"combattext.size.1": "Klein",
+	"combattext.size.2": "Mittel",
+	"combattext.size.3": "Groß",
+	"combattext.duration": "Dauer: %s Sek.",
+	"combattext.test": "Test: %s",
+	"combattext.done": "Fertig"
+}
