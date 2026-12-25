@@ -1,5 +1,7 @@
 package de.combattext;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -15,8 +17,8 @@ public final class CombatTracker {
 	static final double CRYSTAL_RANGE = 12.0;
 	/** Schadensmeldung und Pop kommen praktisch gleichzeitig an. */
 	static final long DAMAGE_WINDOW = 2;
-	/** Nach so langer Pause beginnt die Pop-Serie von vorn. */
-	static final long STREAK_TIMEOUT = 30 * 20;
+	/** Vom ersten bis zum dritten Pop dürfen höchstens 3 Sekunden vergehen. */
+	static final long TRIPLE_WINDOW = 3 * 20;
 	static final int POPS_NEEDED = 3;
 
 	private record Crystal(long tick, double x, double y, double z) {
@@ -25,12 +27,9 @@ public final class CombatTracker {
 	private record Damage(long tick, boolean myCrystal) {
 	}
 
-	private record Streak(long tick, int pops) {
-	}
-
 	private final Map<Integer, Crystal> crystals = new HashMap<>();
 	private final Map<UUID, Damage> lastDamage = new HashMap<>();
-	private final Map<UUID, Streak> streaks = new HashMap<>();
+	private final Map<UUID, Deque<Long>> streaks = new HashMap<>();
 	private UUID stunned;
 	private long stunTick;
 
@@ -58,20 +57,20 @@ public final class CombatTracker {
 		lastDamage.put(target, new Damage(now, crystal != null && now - crystal.tick <= CRYSTAL_WINDOW));
 	}
 
-	/** true = dritter Pop in Folge durch meine Kristalle. */
+	/** true = dritter Pop in Folge durch meine Kristalle innerhalb von 3 Sekunden. */
 	public boolean popped(UUID target, double x, double y, double z, long now) {
 		if (!causedByMyCrystal(target, x, y, z, now)) {
 			streaks.remove(target);
 			return false;
 		}
-		Streak old = streaks.get(target);
-		int pops = old == null || now - old.tick > STREAK_TIMEOUT ? 1 : old.pops + 1;
-		if (pops >= POPS_NEEDED) {
-			streaks.remove(target);
-			return true;
+		Deque<Long> pops = streaks.computeIfAbsent(target, id -> new ArrayDeque<>());
+		pops.removeIf(tick -> now - tick > TRIPLE_WINDOW);
+		pops.add(now);
+		if (pops.size() < POPS_NEEDED) {
+			return false;
 		}
-		streaks.put(target, new Streak(now, pops));
-		return false;
+		streaks.remove(target);
+		return true;
 	}
 
 	private boolean causedByMyCrystal(UUID target, double x, double y, double z, long now) {
